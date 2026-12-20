@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { onClickOutside, onKeyStroke, useTimestamp } from '@vueuse/core'
+import { onClickOutside, onKeyStroke, useIntervalFn, useTimestamp } from '@vueuse/core'
 import { useNoticesStore } from '@/stores/notices'
 import { elapsedLabel } from '@/domain/notices'
 
@@ -9,7 +9,7 @@ const REFRESH_MS = 30_000
 const notices = useNoticesStore()
 const panel = ref<HTMLElement | null>(null)
 const trigger = ref<HTMLElement | null>(null)
-const now = useTimestamp({ interval: REFRESH_MS })
+const now = useTimestamp({ scheduler: (update) => useIntervalFn(update, REFRESH_MS) })
 
 const label = computed(() => (notices.unseen > 0 ? String(notices.unseen) : String(notices.count)))
 
