@@ -10,3 +10,6 @@ trustPolicyIgnoreAfter: 43200
 
 allowBuilds:
   esbuild: true
+permissions:
+  vue-router:
+    skills: false
