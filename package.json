@@ -4,9 +4,9 @@
   "version": "1.0.0",
   "license": "GPL-3.0-or-later",
   "type": "module",
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
-    "node": "24"
+    "node": "26"
   },
   "scripts": {
     "dev": "pnpm --filter pad-bandit-ui run dev",
@@ -30,6 +30,6 @@
     "tauri:icon": "tauri icon"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.11.5"
+    "@tauri-apps/cli": "^2.13.1"
   }
 }
