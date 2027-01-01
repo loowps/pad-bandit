@@ -12,8 +12,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  version:
+    name: Tag matches the app version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compare the tag with Cargo.toml
+        working-directory: src-tauri
+        run: |
+          version="$(cargo metadata --no-deps --locked --format-version 1 | jq -er '.packages[0].version')"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error file=src-tauri/Cargo.toml::Tag $GITHUB_REF_NAME does not match version $version in Cargo.toml"
+            exit 1
+          fi
+
   bundle:
     name: Bundle (${{ matrix.name }})
+    needs: version
     runs-on: ${{ matrix.platform }}
     strategy:
       fail-fast: false

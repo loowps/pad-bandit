@@ -1,7 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Pad Bandit",
-  "version": "1.0.0",
   "identifier": "com.loowps.padbandit",
   "build": {
     "beforeDevCommand": "pnpm --filter pad-bandit-ui run dev",
